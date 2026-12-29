@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#12141b">
+<meta name="robots" content="noindex">
+<title>LIFE·RPG DEV</title>
+<link rel="manifest" href="manifest-dev.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>html,body{margin:0;height:100%;background:#12141b;color:#e9e7e1;font:16px/1.5 system-ui,sans-serif}main{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:0 28px;text-align:center;box-sizing:border-box}img{width:96px;height:96px;border-radius:24px}button{font:inherit;font-weight:600;color:#12141b;background:#f5b63f;border:0;border-radius:12px;padding:12px 22px}</style>
+</head>
+<body>
+<main><img src="icon-192.png" alt=""><div id="t">Wird geladen …</div><button id="b" hidden>Nochmal versuchen</button></main>
+<script>
+/* Eigene App, gleicher Inhalt: laedt immer die aktuelle dev.html aus dem Ordner der echten App. Diese Dateien muessen deshalb nie erneuert werden. */
+const LIVE='../liferpg/';
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+fetch(LIVE+'dev.html',{cache:'no-cache'}).then(r=>{ if(!r.ok)throw r.status; return r.text(); }).then(t=>{
+  if(!/<head>/i.test(t)||!/name="build"/.test(t))throw 0;
+  t=t.replace(/<head>/i,'<head><script>window.LIVEBASE='+JSON.stringify(LIVE)+'<\/script>');
+  document.open(); document.write(t); document.close();
+}).catch(e=>{ document.getElementById('t').textContent=e===404?'dev.html fehlt im Repository liferpg.':'Keine Verbindung. Die Dev-Version konnte nicht geladen werden.'; const b=document.getElementById('b'); b.hidden=false; b.onclick=()=>location.reload(); });
+</script>
+</body>
+</html>
